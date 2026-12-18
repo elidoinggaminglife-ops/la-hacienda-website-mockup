@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Hacienda Mexican Restaurant | Family Owned Since 2006 | Myrtle Beach, SC</title>
+<meta name="description" content="Family-owned Mexican restaurant on Dick Pond Road in Myrtle Beach since 2006. Dine in, call for takeout, or order delivery. Margaritas, full bar and family recipes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terra:#B4432B; --terra-dk:#8E321F; --sun:#E8B23A; --sun-lt:#F7E2A8;
+    --green:#1E6B3E; --green-dk:#16532F; --cream:#FBF5EA; --sand:#F3E7D1; --sand-2:#EAD9BC;
+    --brown:#3A2416; --ink:#2C1D13; --muted:#76604D; --line:#E6D6BB;
+    --serif:"DM Serif Display", Georgia, serif; --sans:"Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --r:16px; --shadow:0 18px 40px -18px rgba(58,36,22,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--brown);line-height:1.05;margin:0}
+  h2{font-size:clamp(34px,4.4vw,52px)}
+  .eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:12px}
+  .lead{font-size:18px;color:var(--muted);max-width:600px}
+  section{padding:92px 0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .15s, background .15s;white-space:nowrap;cursor:pointer}
+  .btn:hover{transform:translateY(-1px)}
+  .btn svg{width:18px;height:18px}
+  .btn-green{background:var(--green);color:#fff;box-shadow:0 10px 22px -10px rgba(30,107,62,.7)}
+  .btn-green:hover{background:var(--green-dk)}
+  .btn-terra{background:var(--terra);color:#fff}
+  .btn-terra:hover{background:var(--terra-dk)}
+  .btn-line{border-color:var(--brown);color:var(--brown)}
+  .btn-line:hover{background:var(--brown);color:var(--cream)}
+
+  /* roof-tile edge, a nod to their current site */
+  .tiles{height:14px;background:radial-gradient(circle at 18px -4px, var(--terra) 16px, transparent 17px) 0 0/36px 14px repeat-x, var(--cream)}
+
+  /* top bar */
+  .topbar{background:var(--brown);color:#EBDcc6;font-size:14px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:14px}
+  .topbar a{color:#fff;font-weight:600;text-decoration:none}
+  .live{display:inline-flex;align-items:center;gap:8px}
+  .live i{width:8px;height:8px;border-radius:50%;background:#7CCB8F;box-shadow:0 0 0 3px rgba(124,203,143,.25)}
+
+  /* header */
+  header.site{position:sticky;top:0;z-index:40;background:rgba(251,245,234,.93);backdrop-filter:blur(10px) saturate(1.3);border-bottom:1px solid var(--line)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:82px;gap:20px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo img{height:60px;width:auto}
+  .logo img.lsvg{height:70px}
+  .logo span{display:flex;flex-direction:column;line-height:1}
+  .logo b{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--brown)}
+  .logo small{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin-top:4px}
+  nav.main{display:flex;gap:4px}
+  nav.main a{text-decoration:none;font-weight:500;padding:9px 14px;border-radius:999px;color:var(--brown)}
+  nav.main a:hover{background:var(--sand)}
+  .hcta{display:flex;gap:10px}
+  .hcta .btn{padding:11px 20px;font-size:15px}
+
+  /* hero */
+  .hero{padding:56px 0 80px;background:
+     radial-gradient(900px 420px at 95% 0%, rgba(232,178,58,.22), transparent 60%),
+     radial-gradient(700px 380px at 0% 100%, rgba(180,67,43,.08), transparent 60%), var(--cream)}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(44px,6vw,76px);letter-spacing:-.01em}
+  .hero h1 em{color:var(--terra)}
+  .hero .lead{margin:22px 0 30px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .proof{display:flex;align-items:center;gap:16px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .stars{display:flex;gap:2px;color:var(--sun)}
+  .stars svg{width:20px;height:20px}
+  .proof b{font-size:22px;font-family:var(--serif);font-weight:400}
+  .proof span{color:var(--muted);font-size:15px}
+  .proof .div{width:1px;height:28px;background:var(--line)}
+  .arch{position:relative;border-radius:280px 280px 24px 24px;overflow:hidden;aspect-ratio:1/1.08;box-shadow:var(--shadow);border:10px solid #fff;outline:2px solid var(--sand-2)}
+  .arch img{width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+  .hero-art{position:relative;max-width:520px;justify-self:center;width:100%}
+  .badge{position:absolute;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);font-size:14px;line-height:1.25}
+  .badge b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--terra)}
+  .b1{left:-26px;bottom:60px}.b2{right:-18px;top:90px}
+  .b2 b{color:var(--green)}
+
+  /* order strip */
+  .order{padding:0;margin-top:-40px;position:relative;z-index:2}
+  .order .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .ocard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 12px 30px -20px rgba(58,36,22,.4);text-decoration:none}
+  .ocard .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none}
+  .ocard .ic svg{width:28px;height:28px}
+  .ocard h3{font-size:24px;margin-bottom:4px}
+  .ocard p{margin:0;color:var(--muted);font-size:15px}
+  .ocard .go{display:inline-block;margin-top:8px;font-weight:700;font-size:15px}
+  .ic.g{background:#E3F0E6;color:var(--green)} .ic.t{background:#F6E0D9;color:var(--terra)} .ic.s{background:var(--sun-lt);color:#9A6B06}
+
+  /* menu */
+  .menu-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  @media (max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 22px;padding:0 18px 4px;scrollbar-width:none}.tab{flex:none}}
+  .tab{border:2px solid var(--line);background:#fff;color:var(--brown);padding:10px 18px;border-radius:999px;font:600 15px var(--sans);cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--brown);border-color:var(--brown);color:#fff}
+  .panel{display:none}
+  .panel.on{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+  .mlist{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 28px}
+  .mi{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .mi:last-child{border-bottom:0}
+  .mi .n{font-weight:600;font-size:16.5px}
+  .mi .d{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+  .mi .dots{flex:1;border-bottom:2px dotted var(--sand-2);transform:translateY(-4px);min-width:20px}
+  .mi .p{font-weight:700;color:var(--terra);font-variant-numeric:tabular-nums}
+  .mi .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--sun-lt);color:#8A5E05;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+  .mcols{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+  .side{display:grid;gap:16px}
+  .photo{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+  .photo img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .photo figcaption{padding:12px 16px;font-size:14px;color:var(--muted)}
+  .note{font-size:13px;color:var(--muted);background:var(--sand);border-radius:14px;padding:14px 16px}
+  .fullmenu{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+  /* margarita band */
+  .marg{background:var(--green);color:#E6F1E8;position:relative;overflow:hidden}
+  .marg::before{content:"";position:absolute;inset:0;background:
+     radial-gradient(circle at 20px 20px, rgba(255,255,255,.06) 6px, transparent 7px) 0 0/40px 40px;pointer-events:none}
+  .marg .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative}
+  .marg h2{color:#fff}
+  .marg .eyebrow{color:var(--sun)}
+  .flavors{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+  .flavors span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:999px;font-weight:600;font-size:14.5px}
+  .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .sizes div{background:#fff;color:var(--ink);border-radius:14px;padding:16px 12px;text-align:center}
+  .sizes b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--terra)}
+  .sizes span{font-size:13.5px;color:var(--muted);font-weight:500}
+  .marg .pic{border-radius:20px;overflow:hidden;background:#fff;border:8px solid #fff;max-width:400px;justify-self:center;width:100%;transform:rotate(2deg);box-shadow:0 30px 50px -24px rgba(0,0,0,.5)}
+  .marg .pic img{width:100%;height:auto}
+  .marg .pic figcaption{padding:12px 6px 4px;color:var(--muted);font-size:14px;text-align:center}
+  .bar{margin-top:22px;font-size:15px;color:#CFE4D4}
+
+  /* story */
+  .story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+  .polaroids{position:relative;height:560px}
+  .pol{position:absolute;background:#fff;padding:12px 12px 40px;box-shadow:var(--shadow);border-radius:4px}
+  .pol img{filter:sepia(.25) contrast(1.05)}
+  .pol figcaption{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:16px}
+  .pol.a{width:54%;left:0;top:0;transform:rotate(-4deg)}
+  .pol.b{width:56%;right:0;bottom:0;transform:rotate(3deg)}
+  .quote{font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height:1.2;color:var(--terra);margin:18px 0 8px}
+  .quote-en{color:var(--muted);font-style:italic;margin:0 0 26px}
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--sand-2)}
+  .timeline li{position:relative;padding:0 0 22px 26px}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--cream);border:3px solid var(--terra)}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li:last-child::before{background:var(--terra)}
+  .timeline b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;color:var(--brown)}
+  .timeline span{color:var(--muted);font-size:15.5px}
+  .family{margin-top:28px;background:var(--sand);border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:center}
+  .family p{margin:0;font-size:16px}
+  .family svg{width:36px;height:36px;color:var(--terra);flex:none}
+
+  /* gallery */
+  .gallery{background:var(--sand)}
+  .ggrid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px;margin-top:36px}
+  .ggrid figure{margin:0;border-radius:18px;overflow:hidden;position:relative;background:#fff}
+  .ggrid img{width:100%;height:100%;object-fit:cover}
+  .ggrid .big{grid-row:span 2}
+  .ggrid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:600}
+
+  /* visit */
+  .visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch}
+  .vcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:40px;display:flex;flex-direction:column;gap:22px}
+  .row{display:flex;gap:16px;align-items:flex-start}
+  .row svg{width:24px;height:24px;color:var(--terra);flex:none;margin-top:3px}
+  .row b{display:block;font-size:17px}
+  .row span,.row a{color:var(--muted);text-decoration:none}
+  .row a.big{font-family:var(--serif);font-size:32px;color:var(--green)}
+  .map{border-radius:22px;overflow:hidden;position:relative;min-height:380px;background:#EDE5D5;border:1px solid var(--line)}
+  .map svg.m{position:absolute;inset:0;width:100%;height:100%}
+  .map .pin{position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);text-align:center}
+  .map .pin svg{width:46px;height:58px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25));margin:0 auto}
+  .map .pin span{display:inline-block;margin-top:6px;background:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 6px 14px -6px rgba(0,0,0,.3)}
+  .map .gr{position:absolute;left:16px;top:16px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 10px 24px -12px rgba(0,0,0,.35);font-size:14px}
+  .map .gr b{font-size:16px}
+  .map .look{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(58,36,22,.88);color:#fff;border-radius:14px;padding:12px 16px;font-weight:600;font-size:15px}
+
+  footer{background:var(--brown);color:#D9C7AE;padding:60px 0 120px;font-size:15px}
+  footer .grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+  footer h4{font-family:var(--serif);font-weight:400;color:#fff;font-size:22px;margin:0 0 12px}
+  footer a{color:#F3E7D1;text-decoration:none}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  footer .logo b{color:#fff}
+  .copy{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#A8927A}
+
+  .mbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--brown);border-radius:18px;padding:8px;grid-template-columns:repeat(3,1fr);gap:6px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+  .mbar a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;text-decoration:none;font-weight:600;font-size:12.5px;padding:8px 4px;border-radius:12px}
+  .mbar a.hl{background:var(--green)}
+  .mbar svg{width:22px;height:22px}
+  .menu-btn{display:none;background:none;border:0;color:var(--brown);padding:6px;cursor:pointer}
+  .menu-btn svg{width:28px;height:28px}
+  .drawer{display:none}
+
+  @media (max-width:1100px){
+    nav.main{display:none}.menu-btn{display:block}
+    .hcta .btn-line{display:none}
+    .drawer.open{display:block;position:fixed;inset:82px 0 0;background:var(--cream);z-index:39;padding:24px}
+    .drawer a{display:block;font-family:var(--serif);font-size:30px;color:var(--brown);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:960px){
+    .hero .wrap,.marg .wrap,.story .wrap,.visit .wrap{grid-template-columns:1fr;gap:44px}
+    .hero-art{max-width:440px}
+    .order .grid{grid-template-columns:1fr}
+    .order{margin-top:0;padding-top:8px}
+    .panel.on{grid-template-columns:1fr}
+    .side{grid-template-columns:1fr 1fr}
+    .polaroids{height:480px;max-width:520px;margin:0 auto;width:100%}
+    footer .grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    section{padding:64px 0}
+    .wrap{padding:0 18px}
+    .topbar .hide-sm{display:none}
+    header.site .wrap{height:70px}
+    .drawer.open{inset:70px 0 0}
+    .logo img{height:46px}.logo img.lsvg{height:54px}.logo b{font-size:24px}.logo small{font-size:10px}
+    .hcta{display:none}
+    .hero{padding:32px 0 48px}
+    .hero h1{font-size:42px}
+    .hero .lead{font-size:16.5px;margin:16px 0 22px}
+    .ctas .btn{flex:1}
+    .b1{left:6px;bottom:20px}.b2{right:6px;top:40px}
+    .badge{padding:9px 12px;font-size:12.5px}.badge b{font-size:19px}
+    .mlist{padding:6px 18px}
+    .mcols{grid-template-columns:1fr}
+    .side{grid-template-columns:1fr}
+    .sizes{grid-template-columns:repeat(2,1fr)}
+    .polaroids{height:400px}
+    .ggrid{grid-template-columns:1fr 1fr;grid-template-rows:220px 150px 150px}
+    .ggrid .big{grid-column:span 2;grid-row:auto}
+    .vcard{padding:26px}
+    footer .grid{grid-template-columns:1fr}
+    .mbar{display:grid}
+    .proof .div{display:none}
+    .hide-sm{display:none}
+    .hero h1{font-size:38px}
+    .hero .lead{font-size:16px;margin:14px 0 20px}
+    .hero{padding:26px 0 48px}
+    .ctas{gap:10px}
+    .ctas .btn{padding:13px 18px}
+    .proof{gap:10px 14px}
+  }
+</style>
+</head>
+<body>
+
+<div class="tiles" aria-hidden="true"></div>
+<div class="topbar">
+  <div class="wrap">
+    <span class="live"><i></i>Dining room open<span class="hide-sm"> · Takeout &amp; delivery available</span></span>
+    <span><span class="hide-sm">5711 Dick Pond Rd · </span><a href="tel:+18436503588">(843) 650-3588</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top"><img class="lsvg" src="img/logo.svg" alt="La Hacienda Mexican Restaurant"></a>
+    <nav class="main" aria-label="Main">
+      <a href="#menu">Menu</a><a href="#margaritas">Margaritas</a><a href="#story">Our Story</a><a href="#photos">Photos</a><a href="#visit">Visit</a>
+    </nav>
+    <div class="hcta">
+      <a class="btn btn-line" href="#menu">View Menu</a>
+      <a class="btn btn-green" href="tel:+18436503588">Call to Order</a>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('drawer').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="drawer" id="drawer" onclick="this.classList.remove('open')">
+  <a href="#menu">Menu</a><a href="#margaritas">Margaritas</a><a href="#story">Our Story</a><a href="#photos">Photos</a><a href="#visit">Visit Us</a><a href="tel:+18436503588">Call (843) 650-3588</a>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">¡Bienvenidos!<span class="hide-sm"> · Family owned since 2006</span></span>
+      <h1>Mexican food made the <em>family</em> way.</h1>
+      <p class="lead">The Villalpando family has been serving Myrtle Beach from Dick Pond Road since 2006. Pull up a chair, order a margarita, and stay a while, or call ahead and take it home.</p>
+      <div class="ctas">
+        <a class="btn btn-green" href="#menu">See the Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-line" href="tel:+18436503588">Call for Takeout</a>
+      </div>
+      <div class="proof">
+        <div class="stars" aria-label="4.4 out of 5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><defs><linearGradient id="half"><stop offset="40%" stop-color="currentColor"/><stop offset="40%" stop-color="#E6D6BB"/></linearGradient></defs><path fill="url(#half)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+        </div>
+        <b>4.4</b><span>from 1,396 Google reviews</span>
+        <span class="div"></span>
+        <span>Full bar · Se habla español</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="arch"><img src="img/hero-plate.jpg" alt="A plate of grilled shrimp and chicken with rice, beans, lettuce, tomato and lime"></div>
+      <div class="badge b1"><b>Since 2006</b>Family owned &amp; operated</div>
+      <div class="badge b2"><b>Margaritas</b>16 oz to 32 oz Monster</div>
+    </div>
+  </div>
+</section>
+
+<section class="order">
+  <div class="wrap grid">
+    <a class="ocard" href="#visit">
+      <span class="ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg></span>
+      <span><h3>Dine in</h3><p>Our dining room is open. Walk-ins welcome.</p><span class="go" style="color:var(--green)">Get directions →</span></span>
+    </a>
+    <a class="ocard" href="tel:+18436503588">
+      <span class="ic t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+      <span><h3>Takeout</h3><p>Call your order in and we'll have it ready.</p><span class="go" style="color:var(--terra)">(843) 650-3588 →</span></span>
+    </a>
+    <a class="ocard" href="https://www.ubereats.com/" target="_blank" rel="noopener">
+      <span class="ic s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+      <span><h3>Delivery</h3><p>Get La Hacienda delivered through Uber Eats.</p><span class="go" style="color:#9A6B06">Order on Uber Eats →</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <div><span class="eyebrow">Nuestro menú</span><h2>Browse the menu.</h2></div>
+      <p class="lead" style="max-width:440px">No more zooming into pictures of the menu. Every item and price is right here, easy to read on any phone.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-t="apps">Appetizers</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="ques">Quesadillas</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="fajitas">Fajitas</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="combos">Combination Dinners</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="drinks">Beer, Wine &amp; Drinks</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="dessert">Desserts</button>
+    </div>
+
+    <div class="panel on" id="apps">
+      <div class="mlist mcols">
+        <div>
+          <div class="mi"><span class="n">Nachos with Cheese</span><span class="dots"></span><span class="p">8.25</span></div>
+          <div class="mi"><span class="n">Nachos with Beans</span><span class="dots"></span><span class="p">10.25</span></div>
+          <div class="mi"><span class="n">Nachos with Chicken<span class="tag">Popular</span></span><span class="dots"></span><span class="p">13.50</span></div>
+          <div class="mi"><span class="n">Nachos with Beef</span><span class="dots"></span><span class="p">14.00</span></div>
+          <div class="mi"><span class="n">Cheese Dip</span><span class="dots"></span><span class="p">6.00</span></div>
+          <div class="mi"><span class="n">Guacamole Dip</span><span class="dots"></span><span class="p">6.00</span></div>
+          <div class="mi"><span class="n">Chori Dip</span><span class="dots"></span><span class="p">10.25</span></div>
+          <div class="mi"><span class="n">Spinach Dip</span><span class="dots"></span><span class="p">8.75</span></div>
+          <div class="mi"><span class="n">Beef &amp; Cheese Dip</span><span class="dots"></span><span class="p">9.00</span></div>
+          <div class="mi"><span class="n">Shrimp &amp; Cheese Dip</span><span class="dots"></span><span class="p">10.00</span></div>
+        </div>
+        <div>
+          <div class="mi"><span class="n">Bean Dip</span><span class="dots"></span><span class="p">8.25</span></div>
+          <div class="mi"><span class="n">Guacamole Salad</span><span class="dots"></span><span class="p">5.50</span></div>
+          <div class="mi"><span class="n">Cheese Quesadilla</span><span class="dots"></span><span class="p">4.50</span></div>
+          <div class="mi"><span class="n">Chicken Quesadilla</span><span class="dots"></span><span class="p">7.00</span></div>
+          <div class="mi"><span class="n">Steak Quesadilla</span><span class="dots"></span><span class="p">7.50</span></div>
+          <div class="mi"><span class="n">Shrimp Quesadilla</span><span class="dots"></span><span class="p">7.50</span></div>
+          <div class="mi"><span class="n">Spinach or Mushroom Quesadilla</span><span class="dots"></span><span class="p">6.50</span></div>
+          <div class="mi"><span class="n">Mozzarella Sticks (8)</span><span class="dots"></span><span class="p">10.00</span></div>
+          <div class="mi"><span class="n">Chicken Wings (6)<span class="d">Spicy wings with celery and ranch</span></span><span class="dots"></span><span class="p">9.75</span></div>
+          <div class="mi"><span class="n">Chicken Wings (12)</span><span class="dots"></span><span class="p">14.00</span></div>
+        </div>
+      </div>
+      <div class="side">
+        <figure class="photo" style="margin:0"><img src="img/nachos.jpg" alt="Nachos with chicken, cheese and jalapeños"><figcaption>Nachos with Chicken</figcaption></figure>
+        <figure class="photo" style="margin:0"><img src="img/wings.jpg" alt="Chicken wings with celery and ranch"><figcaption>Chicken Wings</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="panel" id="ques">
+      <div class="mlist">
+        <div class="mi"><span class="n">Quesadilla Mexicana<span class="d">Our cheese quesadilla stuffed with your choice of ground beef, shredded beef or chicken. Served with fresh lettuce, tomatoes, cheese sauce, sour cream and your choice of rice or beans.</span></span><span class="dots"></span><span class="p">11.50</span></div>
+        <div class="mi"><span class="n">Shrimp Quesadilla<span class="d">Our grilled cheese quesadilla stuffed with shrimp.</span></span><span class="dots"></span><span class="p">13.50</span></div>
+        <div class="mi"><span class="n">Children's Menu<span class="d">Kid-sized plates for the little ones.</span></span><span class="dots"></span><span class="p">9.25</span></div>
+      </div>
+      <div class="side">
+        <figure class="photo" style="margin:0"><img src="img/enchiladas.jpg" alt="Cheese-covered plate with rice, beans and salad"><figcaption>From the kitchen</figcaption></figure>
+        <div class="note"><b>Lunch specials from 9.75</b>, served 11:00 a.m. to 3:30 p.m., Monday through Saturday.</div>
+      </div>
+    </div>
+
+    <div class="panel" id="fajitas">
+      <div class="mlist">
+        <div class="mi"><span class="n">Fajitas<span class="tag">Sizzling</span><span class="d">Tender sliced beef or chicken with tomatoes, bell peppers and onions. Served with guacamole, sour cream, flour tortillas, rice or beans. For one 20.75 · For two 32.50</span></span><span class="dots"></span><span class="p">20.75</span></div>
+        <div class="mi"><span class="n">Fajitas Texanas<span class="d">Shrimp, chicken and beef fajitas. Served with guacamole, sour cream, rice or beans. For one 22.75 · For two 36.50</span></span><span class="dots"></span><span class="p">22.75</span></div>
+        <div class="mi"><span class="n">Shrimp Fajitas<span class="d">Shrimp with tomatoes, bell peppers and onions. For one 23.50 · For two 37.50</span></span><span class="dots"></span><span class="p">23.50</span></div>
+        <div class="mi"><span class="n">Fajita Taco Salad<span class="d">A crisp flour tortilla filled with beans, lettuce, tomatoes, grated cheese, sour cream and your choice of beef or chicken fajita.</span></span><span class="dots"></span><span class="p">15.99</span></div>
+      </div>
+      <div class="side">
+        <figure class="photo" style="margin:0"><img src="img/fajitas-beef.jpg" alt="Beef fajitas on a sizzling skillet"><figcaption>Beef Fajitas</figcaption></figure>
+        <figure class="photo" style="margin:0"><img src="img/fajitas-chicken.jpg" alt="Chicken fajitas on a sizzling skillet"><figcaption>Chicken Fajitas</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="panel" id="combos">
+      <div class="mlist">
+        <p style="margin:14px 0 6px;color:var(--muted);font-size:14.5px">Burritos, enchiladas, tacos, chiles rellenos, tostadas and quesadillas with your choice of shredded beef, ground beef, chicken, spinach, mushrooms, potatoes, cheese or beans. Swap beans for rice or rice for beans. $1 extra per item for fajita meat.</p>
+        <div class="mi"><span class="n">#1<span class="d">One taco, two enchiladas and rice</span></span><span class="dots"></span><span class="p">14.00</span></div>
+        <div class="mi"><span class="n">#2<span class="d">One taco, one enchilada and one cheese quesadilla</span></span><span class="dots"></span><span class="p">14.00</span></div>
+        <div class="mi"><span class="n">#3<span class="d">One enchilada, one taco and one chile relleno</span></span><span class="dots"></span><span class="p">14.00</span></div>
+        <div class="mi"><span class="n">#4<span class="tag">New</span><span class="d">One enchilada, one cheese quesadilla, rice and beans</span></span><span class="dots"></span><span class="p">14.00</span></div>
+        <div class="mi"><span class="n">#5<span class="d">Two enchiladas, served with rice and beans</span></span><span class="dots"></span><span class="p">14.00</span></div>
+        <div class="mi"><span class="n">#6<span class="d">One enchilada, one taco, served with rice and beans</span></span><span class="dots"></span><span class="p">14.00</span></div>
+        <div class="mi"><span class="n">#7<span class="d">One enchilada, one chile relleno, served with rice and beans</span></span><span class="dots"></span><span class="p">14.00</span></div>
+        <div class="mi"><span class="n">#8<span class="d">One enchilada, one chimichanga, served with rice and beans</span></span><span class="dots"></span><span class="p">14.00</span></div>
+        <div class="mi"><span class="n">Tacos (3)<span class="d">All tacos come with onions and cilantro. Served with rice, beans and pico de gallo.</span></span><span class="dots"></span><span class="p">14.99</span></div>
+      </div>
+      <div class="side">
+        <figure class="photo" style="margin:0"><img src="img/molcajete.jpg" alt="A stone molcajete filled with grilled meats"><figcaption>Straight from the kitchen</figcaption></figure>
+        <div class="note">Plus 20+ more combinations, vegetarian plates and Especialidades de la Casa on the full menu.</div>
+      </div>
+    </div>
+
+    <div class="panel" id="drinks">
+      <div class="mlist mcols">
+        <div>
+          <div class="mi"><span class="n">Imported Beer<span class="d">Corona, Corona Light, Bohemia, Tecate, Carta Blanca, Dos Equis Amber or Lager, Victoria, Sol, Pacifico, Heineken, Negra Modelo, Modelo Especial</span></span><span class="dots"></span><span class="p">5.50</span></div>
+          <div class="mi"><span class="n">Domestic Beer<span class="d">Budweiser, Bud Light, Bud Light Lime, Bud Light Platinum, Michelob Ultra, Michelob Light, Coors Light, Yuengling, Miller Lite, O'Doul's</span></span><span class="dots"></span><span class="p">4.75</span></div>
+          <div class="mi"><span class="n">Cubetazo<span class="d">Bucket of six 7 oz Coronitas</span></span><span class="dots"></span><span class="p">13.50</span></div>
+          <div class="mi"><span class="n">Wine by the Glass<span class="d">Sangría, Merlot, Burgundy, Red Moscato, Chardonnay, Chablis, Cabernet, Moscato, Pinot Grigio, White Zinfandel</span></span><span class="dots"></span><span class="p">6.75</span></div>
+        </div>
+        <div>
+          <div class="mi"><span class="n">Draft Michelob Ultra<span class="d">16 oz 5.25 · 34 oz 8.50 · Pitcher 14.00</span></span><span class="dots"></span><span class="p">5.25+</span></div>
+          <div class="mi"><span class="n">Draft Dos XX Amber, Modelo Especial, Pacifico<span class="d">16 oz 5.50 · 34 oz 9.00 · Pitcher 16.00</span></span><span class="dots"></span><span class="p">5.50+</span></div>
+          <div class="mi"><span class="n">Soft Drinks<span class="d">Pepsi, Diet Pepsi, Sierra Mist, Dr Pepper, Mt Dew, Pink Lemonade, Sunkist, Club Soda, Root Beer, Ginger Ale, Iced Tea</span></span><span class="dots"></span><span class="p">3.50</span></div>
+          <div class="mi"><span class="n">Mexican Waters &amp; Juices<span class="d">Horchata, Jamaica, Tamarindo, Lemonade, plus orange juice, apple juice and milk. No free refills.</span></span><span class="dots"></span><span class="p">3.50</span></div>
+          <div class="mi"><span class="n">Mixed Drinks<span class="d">Full bar available</span></span><span class="dots"></span><span class="p">Ask</span></div>
+        </div>
+      </div>
+      <div class="side">
+        <figure class="photo" style="margin:0"><img src="img/margarita-lime.jpg" alt="A lime margarita with a salted rim"><figcaption>Lime margarita: see sizes below</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="panel" id="dessert">
+      <div class="mlist">
+        <div class="mi"><span class="n">Churros with Ice Cream</span><span class="dots"></span><span class="p">8.25</span></div>
+        <div class="mi"><span class="n">Fried Ice Cream<span class="tag">Favorite</span></span><span class="dots"></span><span class="p">7.25</span></div>
+        <div class="mi"><span class="n">Cheesecake Chimichanga</span><span class="dots"></span><span class="p">8.50</span></div>
+        <div class="mi"><span class="n">Flan</span><span class="dots"></span><span class="p">6.75</span></div>
+      </div>
+      <div class="side">
+        <figure class="photo" style="margin:0"><img src="img/fried-ice-cream.jpg" alt="Fried ice cream with whipped cream and a cherry"><figcaption>Fried Ice Cream</figcaption></figure>
+        <div class="note">Desserts may contain cinnamon, apple, strawberry, caramel, chocolate, milk, eggs, wheat, soybean, peanuts or tree nuts.</div>
+      </div>
+    </div>
+
+    <div class="fullmenu">
+      <a class="btn btn-terra" href="#menu">Download Full Menu (PDF)</a>
+      <span style="color:var(--muted);font-size:14px">Consuming raw or undercooked meats, poultry, seafood or shellfish may increase your risk of foodborne illness. Please tell us about any food allergies.</span>
+    </div>
+  </div>
+</section>
+
+<section class="marg" id="margaritas">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">From the bar</span>
+      <h2>Margaritas, any size you like.</h2>
+      <div class="flavors"><span>Lime</span><span>Strawberry</span><span>Peach</span><span>Piña Colada</span><span>Raspberry</span></div>
+      <div class="sizes">
+        <div><b>7.99</b><span>16 oz glass</span></div>
+        <div><b>11.50</b><span>Jumbo</span></div>
+        <div><b>17.00</b><span>32 oz Monster</span></div>
+        <div><b>24.00</b><span>Pitcher</span></div>
+      </div>
+      <p class="bar">Full bar, draft beer, imported cervezas and wine by the glass.</p>
+    </div>
+    <figure class="pic" style="margin:0"><img src="img/margaritas.jpg" alt="Strawberry, peach and lime margaritas"><figcaption>Strawberry, peach &amp; lime</figcaption></figure>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="polaroids">
+      <figure class="pol a" style="margin:0"><img src="img/eleazar-young.jpg" alt="Eleazar Villalpando as a teenager in Mexico"><figcaption>Eleazar, in Mexico</figcaption></figure>
+      <figure class="pol b" style="margin:0"><img src="img/eleazar-cafe.jpg" alt="Eleazar Villalpando as a young man at a restaurant table"><figcaption>The early days</figcaption></figure>
+    </div>
+    <div>
+      <span class="eyebrow">Our story · The Villalpandos</span>
+      <h2>Everything it took to get here.</h2>
+      <p class="quote">“No hay bien que por mal no venga.”</p>
+      <p class="quote-en">Every cloud has a silver lining. One of founder Eleazar Villalpando's favorite sayings.</p>
+      <ol class="timeline">
+        <li><b>San Felipe, Mexico</b><span>Eleazar went to school through the 6th grade, then earned his first dollars selling water on the streets of Mexico City.</span></li>
+        <li><b>A teenager at work</b><span>He worked for Samsonite in Mexico, and his father taught him masonry and bricklaying.</span></li>
+        <li><b>California, 1970s</b><span>He came to America with his family and spent 16 years at a pasta factory, earning the respect of owners and coworkers alike.</span></li>
+        <li><b>The Carolinas</b><span>Eleazar and many of his family members worked in Mexican restaurants across the region.</span></li>
+        <li><b>2006: La Hacienda opens</b><span>The Villalpandos opened a restaurant of their very own on Dick Pond Road.</span></li>
+      </ol>
+      <div class="family">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+        <p>Today you'll find <b>Eleazar, his wife Belen, son Francisco and daughter Elizabeth</b> at the restaurant, recommending great food and sharing a real family atmosphere. Come enjoy what it took so much to bring to you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="photos">
+  <div class="wrap">
+    <span class="eyebrow">Photos</span>
+    <h2>Come hungry. Stay a while.</h2>
+    <div class="ggrid">
+      <figure class="big"><img src="img/dining-room.jpg" alt="Dining room with a tiled fountain, yellow walls and painted murals"><figcaption>Our dining room</figcaption></figure>
+      <figure><img src="img/mural.jpg" alt="Painted window murals on a yellow wall"></figure>
+      <figure><img src="img/fajitas-chicken.jpg" alt="Chicken fajitas on a skillet"><figcaption>Fajitas</figcaption></figure>
+      <figure><img src="img/bar.jpg" alt="The bar"><figcaption>Full bar</figcaption></figure>
+      <figure><img src="img/storefront-night.jpg" alt="La Hacienda's neon sign at night"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="vcard">
+      <div><span class="eyebrow">Visit us</span><h2>Find us on Dick Pond Road.</h2></div>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>5711 Dick Pond Road</b><span>Myrtle Beach, SC 29588</span></div></div>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><a class="big" href="tel:+18436503588">(843) 650-3588</a><span style="display:block">Call for takeout · Fax (843) 650-3589</span></div></div>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Hours</b><span>Lunch specials 11:00 a.m. to 3:30 p.m., Mon–Sat.<br>Full opening hours go here. They aren't on the current site.</span></div></div>
+      <div class="ctas" style="margin-top:auto">
+        <a class="btn btn-green" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=La+Hacienda+Mexican+Restaurant+5711+Dick+Pond+Rd+Myrtle+Beach+SC">Get Directions</a>
+        <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.facebook.com/lahaciendamb">Facebook</a>
+      </div>
+    </div>
+    <div class="map">
+      <img src="img/storefront.jpg" alt="La Hacienda's storefront with colorful umbrellas on the patio" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+      <div class="gr"><b>La Hacienda</b><br><span style="color:#E8A93A">★★★★½</span> 4.4 · 1,396 reviews</div>
+      <div class="look">Look for the colorful umbrellas on Dick Pond Road</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="logo" href="#top"><img src="img/logo-art.png" alt="" style="height:54px"><span><b>La Hacienda</b><small style="color:var(--sun)">Mexican Restaurant</small></span></a>
+        <p style="margin-top:14px;max-width:320px">Family owned and operated by the Villalpando family since 2006. Se habla español.</p>
+      </div>
+      <div><h4>Visit</h4><ul><li>5711 Dick Pond Road</li><li>Myrtle Beach, SC 29588</li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=La+Hacienda+Mexican+Restaurant+5711+Dick+Pond+Rd+Myrtle+Beach+SC">Get directions</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+18436503588">(843) 650-3588</a></li><li>Fax (843) 650-3589</li><li><a target="_blank" rel="noopener" href="https://www.facebook.com/lahaciendamb">Facebook</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 La Hacienda Mexican Restaurant</span><span>Website redesign concept</span></div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a href="tel:+18436503588" class="hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call to Order</a>
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M8 7h8M8 11h6"/></svg>Menu</a>
+  <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=La+Hacienda+Mexican+Restaurant+5711+Dick+Pond+Rd+Myrtle+Beach+SC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Directions</a>
+</nav>
+
+<script>
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x===t));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on', p.id===t.dataset.t));
+  }));
+</script>
+</body>
+</html>
